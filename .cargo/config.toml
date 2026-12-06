@@ -1,0 +1,7 @@
+[target.thumbv7em-none-eabihf]
+rustflags = ["-C", "target-cpu=cortex-m7", "-C", "link-arg=-Tlink.x"]
+runner = "probe-rs run --chip STM32H753ZITx"
+
+[alias]
+fw = "build --release -p firmware --target thumbv7em-none-eabihf"
+fw-run = "run --release -p firmware --target thumbv7em-none-eabihf"

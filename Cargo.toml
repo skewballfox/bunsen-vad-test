@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["vad", "host", "firmware"]
+default-members = ["vad", "host"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+bunsen = { git = "https://github.com/skewballfox/bunsen", rev = "e8dc3b079144eee8bbd43968fa93e167a3ac8f88", default-features = false, features = ["flex"] }
+burn = { git = "https://github.com/skewballfox/burn", rev = "b72f80871cc4df5d8868da7241010ebbd418e43b", default-features = false, features = ["flex"] }
+burn-flex = { git = "https://github.com/skewballfox/burn", rev = "b72f80871cc4df5d8868da7241010ebbd418e43b", default-features = false, features = ["buffer-allocator", "microgemm"] }
+vad = { path = "vad" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+# Flash: at 3, burn-flex's per-dtype code is 1.5 MB. microgemm is the hot loop; keep it fast.
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+debug = true
+
+[profile.release.package.microgemm]
+opt-level = 3
+
+# As burn's own (a dependency's `[patch]` is ignored): tracel-ai/cubecl#1896.
+[patch."https://github.com/tracel-ai/cubecl"]
+cubecl-common = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }
+cubecl-environment = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }
+cubecl-zspace = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }

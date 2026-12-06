@@ -1,0 +1,9 @@
+[package]
+name = "host"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+vad = { workspace = true }
+burn-flex = { workspace = true }
