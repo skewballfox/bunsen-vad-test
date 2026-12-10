@@ -31,7 +31,7 @@ use burn::{
     module::{Module, Param},
     tensor::{AllocationProperty, Bytes, DType, Device, Tensor, TensorData},
 };
-use bunsen::burner::module::ModuleInit;
+use bunsen::{blocks::maps::MapStep1d, burner::module::ModuleInit};
 use kits::speech::vad::silero_vad::{
     SileroVad, SileroVadContext, SileroVadContextConfig, SileroVadSignalConfig,
 };
@@ -85,7 +85,8 @@ impl Vad {
         let mut model = SileroVadSignalConfig::standard_16khz().init(&device);
         model.stft.weight = weight(0, [258, 1, 256], &device);
         let shapes = [[128, 129, 3], [64, 128, 3], [64, 64, 3], [128, 64, 3]];
-        for (i, (block, shape)) in model.encoder.blocks.iter_mut().zip(shapes).enumerate() {
+        for (i, (step, shape)) in model.encoder.steps.iter_mut().zip(shapes).enumerate() {
+            let MapStep1d::Conv(block) = step;
             block.conv.weight = weight(1 + 2 * i, shape, &device);
             block.conv.bias = Some(weight(2 + 2 * i, [shape[0]], &device));
         }

@@ -8,9 +8,9 @@ edition = "2024"
 publish = false
 
 [workspace.dependencies]
-bunsen = { git = "https://github.com/skewballfox/bunsen", rev = "e8dc3b079144eee8bbd43968fa93e167a3ac8f88", default-features = false, features = ["flex"] }
-burn = { git = "https://github.com/skewballfox/burn", rev = "b72f80871cc4df5d8868da7241010ebbd418e43b", default-features = false, features = ["flex"] }
-burn-flex = { git = "https://github.com/skewballfox/burn", rev = "b72f80871cc4df5d8868da7241010ebbd418e43b", default-features = false, features = ["buffer-allocator", "microgemm"] }
+bunsen = { git = "https://github.com/skewballfox/bunsen", rev = "8d2443246fb3ade40dd4f93cb670c51b8cd2c72f", default-features = false, features = ["flex"] }
+burn = { git = "https://github.com/skewballfox/burn", rev = "6bc2878a737e1fdda2bf75f1979497543dc0370a", default-features = false, features = ["flex"] }
+burn-flex = { git = "https://github.com/skewballfox/burn", rev = "6bc2878a737e1fdda2bf75f1979497543dc0370a", default-features = false, features = ["buffer-allocator", "microgemm"] }
 vad = { path = "vad" }
 
 [profile.dev]
@@ -28,6 +28,6 @@ opt-level = 3
 
 # As burn's own (a dependency's `[patch]` is ignored): tracel-ai/cubecl#1896.
 [patch."https://github.com/tracel-ai/cubecl"]
-cubecl-common = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }
-cubecl-environment = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }
-cubecl-zspace = { git = "https://github.com/skewballfox/cubecl", rev = "4dbbe8cf76da6867a4468b459b5997e0a2aac4a8" }
+cubecl-common = { git = "https://github.com/skewballfox/cubecl", rev = "4917b57d60c4085e70106dd6191822f0cdda8ac3" }
+cubecl-environment = { git = "https://github.com/skewballfox/cubecl", rev = "4917b57d60c4085e70106dd6191822f0cdda8ac3" }
+cubecl-zspace = { git = "https://github.com/skewballfox/cubecl", rev = "4917b57d60c4085e70106dd6191822f0cdda8ac3" }
