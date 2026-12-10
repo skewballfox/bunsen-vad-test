@@ -1,6 +1,7 @@
 # Microphone hardware for the NUCLEO-H753ZI
 
 Notes from 2026-11-26, on getting a mic into the board for live VAD input.
+Status and next steps for bring-up are in `MIC-BRINGUP.md`.
 
 ## The problem: the X-NUCLEO-CCA02M2 doesn't plug in
 
@@ -13,24 +14,59 @@ ST's examples (X-CUBE-MEMSMIC1) target the NUCLEO-L476RG / F4 Nucleo-64s, not th
 
 ## Plan A: jumper-wire the CCA02M2 to DFSDM
 
+**Status 2026-12-06:** wired and checked. SB12 and SB16 closed (factory SB7 left closed, which is
+harmless), wires checked at about 0.3 Ω, no 3V3–GND short, 3.3 V measured at shield CN6 pin 4 on ST-LINK USB
+power. Next: DFSDM bring-up firmware (clock on PE9, data on PE7).
+
 Four wires, no headers on the Nucleo. The mics are 3.3 V parts: power from **3V3, not 5V**.
 
 | Signal | Shield | H753ZI pin |
 |---|---|---|
 | Power | 3V3 | 3V3 |
 | Ground | GND | GND |
-| PDM clock | clock line, via SB12 | **PE9**, DFSDM1_CKOUT, AF3 |
-| PDM data (M1+M2) | data line, via SB16 | **PE7**, DFSDM1_DATIN2, AF3 |
+| PDM clock | **CN7 pin 35** (MIC_CLK_NUCLEO, via SB12) | **PE9**, DFSDM1_CKOUT, AF3 |
+| PDM data (M1+M2) | **CN10 pin 28** (MIC_PDM12, via SB16) | **PE7**, DFSDM1_DATIN2, AF3 |
 
+Confirmed 2026-12-06 from UM2631 Tables 9/10 and the schematic (pp. 14–15). CN7 is the left
+morpho header and CN10 the right one; 3V3 is also on CN6 pin 4 (Arduino power) and GND on CN6
+pins 6/7.
+
+Shield setup for 1–2 on-board mics (UM2631 Table 2):
+- **Closed:** SB12, SB16. Every other SB (7, 8, 10, 11, 13–21, 24–26) stays **open**.
+- Factory state looks like the F4/I2S setup (UM2631 Table 5): SB7, SB11, SB13, SB15 closed. With
+  the shield jumper-wired (not stacked), those only tie the mic nets to unused shield header pins,
+  and nothing on the shield drives them, so leaving them closed is harmless. Opening them matches
+  ST's DFSDM table and avoids conflicts if the shield is ever stacked on a Nucleo-64.
+- **J2 on 1-2** (MIC_PDM12 comes from the on-board mic, not the external header). **J3 off.**
+  **J1 off** (it powers the Nucleo from the shield's USB).
+- **SB9** decides whether you get one mic or two. The on-board mics are on *separate* lines: M1 →
+  MIC_PDM12_OB and M2 → MIC_PDM34_OB. Closing SB9 merges M2 onto M1's line (M1 L/R pulled down, M2
+  pulled up), so both share one data wire. Leave it open for M1 only, which is enough for VAD.
+
+Continuity facts (shield unpowered, nothing plugged in), useful for checking:
+- SB12, SB7 and SB26 share the MIC_CLK_NUCLEO net on one side, so their pads beep against each
+  other. That's normal.
+- SB17 and SB26 share a header pin (CN9 pin 7, the Arduino side) on their header side, so they
+  beep against each other too. That's also normal.
+- MIC_CLK_NUCLEO reaches the mics' CLK pins through **R4 = 100 Ω** (a series resistor), so the meter
+  may not beep there. Read resistance instead: expect about 100 Ω.
+- SB16 closed: CN10-28 beeps against the MIC_PDM12 net (one pad each of SB11 and SB25, and J2 pin 2).
+
+- H753ZI side, confirmed 2026-12-06 from UM2407 Rev 6 Table 21: **PE9 = CN10 pin 4 (Zio D6)**,
+  **PE7 = CN10 pin 20 (Zio D41)**. Same column, 8 pairs apart; GND is right there on CN10 pins 17
+  and 22. The board doesn't print "D41" on the silkscreen, so count pins from CN10's pin 1 marking.
+  Also on the morpho (outer male pins): PE7 = CN12 pin 44, PE9 = CN12 pin 52. PE9 reaches D6 via
+  SB28 (ON by default). Power: CN8 pin 7 = 3V3, pins 11/13 = GND. CN8's other column is SDMMC1
+  (PC8–PC12, PD2), which isn't used here. UM2407 often truncates on download; retry `wget` until
+  `pdftotext` parses it.
 - Pins avoid the Ethernet RMII pins on this board (PA1, PA2, PA7, PB13, PC1, PC4, PC5, PG11, PG13)
   and PC2/PC3 (analog-switch pads on the H7). PE9 should be Zio D6. Check the header tables in
   UM2407 before wiring.
 - Both mics share one data line: one is sampled on the rising clock edge, one on the falling edge.
   DFSDM channel 2 reads PE7 directly, and channel 1 reads the same pin (CHINSEL) on the other edge.
-- Shield bridges for DFSDM, from ST's guides for the L4 Nucleo: **close SB12, SB16**; **open SB7,
-  SB15, SB17** (close SB17 only for mics 3/4). The sources disagree slightly on SB17. Confirm
-  against UM2631 §2.3 and the schematic, which also show which header pin each bridge goes to.
-  st.com blocks scripted downloads, so open it in a browser.
+- SB17 closes only for 4-mic acquisition (UM2631 Table 3). It's MIC_PDM34 to DFSDM, landing on
+  CN10 pin 25. The UM2631 PDF downloads fine with curl and a browser User-Agent; read it with
+  `pdftotext -layout`.
 - Clocking: CKOUT 2.048 MHz, sinc filter decimation 128 → 16 kHz, Silero's rate. DMA into a ring
   buffer.
 

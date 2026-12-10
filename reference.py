@@ -1,6 +1,8 @@
 """Independent numpy Silero VAD (16 kHz), from upstream's state dict: checks the host run.
 
-uv run --with numpy --with safetensors python reference.py <probabilities file from `host`>
+uv run --with numpy --with safetensors python reference.py <probabilities file from `host`> [wav]
+
+The WAV defaults to the test recording; `mic_compare.py` passes one rebuilt from the board.
 """
 import sys
 import wave
@@ -11,7 +13,7 @@ from safetensors.numpy import load_file
 
 here = Path(__file__).parent
 w = load_file(here / "assets" / "silero_vad_16k.safetensors")
-with wave.open(str(here / "assets" / "silero_vad_test.wav")) as f:
+with wave.open(sys.argv[2] if len(sys.argv) > 2 else str(here / "assets" / "silero_vad_test.wav")) as f:
     audio = np.frombuffer(f.readframes(f.getnframes()), "<i2").astype(np.float32) / 32768
 
 

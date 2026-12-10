@@ -1,6 +1,7 @@
 //! Runs the firmware's model on the host over the test recording, and reports how much of each
 //! allocator it used, to size the firmware's two regions. Prints one probability per line to the
-//! path given as the first argument.
+//! path given as the first argument. A second argument names another 16 kHz, 16-bit mono WAV
+//! (with a 44-byte header) to run instead, such as one `mic_compare.py` rebuilds from the board.
 use std::{
     alloc::{GlobalAlloc, Layout, System},
     env,
@@ -82,7 +83,8 @@ static TENSORS: FromGlobalAlloc<Counting> = FromGlobalAlloc(Counting::new());
 
 fn main() {
     burn_flex::set_allocator(&TENSORS);
-    let wav = fs::read("assets/silero_vad_test.wav").expect("run from the workspace root");
+    let wav_path = env::args().nth(2).unwrap_or_else(|| "assets/silero_vad_test.wav".into());
+    let wav = fs::read(&wav_path).expect("run from the workspace root, or give a readable WAV");
     let base = META.live.load(Relaxed);
     META.reset();
     let mut vad = Vad::new();

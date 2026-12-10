@@ -5,3 +5,6 @@ runner = "probe-rs run --chip STM32H753ZITx"
 [alias]
 fw = "build --release -p firmware --target thumbv7em-none-eabihf"
 fw-run = "run --release -p firmware --target thumbv7em-none-eabihf"
+mic = "run --release -p firmware --bin mic-test --target thumbv7em-none-eabihf"
+mic-vad = "run --release -p firmware --bin mic-vad --target thumbv7em-none-eabihf"
+mic-record = "run --release -p firmware --bin mic-record --target thumbv7em-none-eabihf"
