@@ -241,15 +241,17 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 [[package]]
 name = "bunsen"
 version = "0.47.0"
-source = "git+https://github.com/skewballfox/bunsen?rev=8d2443246fb3ade40dd4f93cb670c51b8cd2c72f#8d2443246fb3ade40dd4f93cb670c51b8cd2c72f"
+source = "git+https://github.com/skewballfox/bunsen?rev=a798234981808117912a6cbdd89bf26989203368#a798234981808117912a6cbdd89bf26989203368"
 dependencies = [
  "bunsen-contracts-macros",
+ "bunsen-errors",
  "burn",
  "burn-backend",
  "burn-dispatch",
  "document-features",
  "hashbrown",
  "log",
+ "num-rational",
  "num-traits",
  "serde",
  "serde_json",
@@ -260,7 +262,7 @@ dependencies = [
 [[package]]
 name = "bunsen-contracts-macros"
 version = "0.47.0"
-source = "git+https://github.com/skewballfox/bunsen?rev=8d2443246fb3ade40dd4f93cb670c51b8cd2c72f#8d2443246fb3ade40dd4f93cb670c51b8cd2c72f"
+source = "git+https://github.com/skewballfox/bunsen?rev=a798234981808117912a6cbdd89bf26989203368#a798234981808117912a6cbdd89bf26989203368"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -268,9 +270,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "bunsen-errors"
+version = "0.47.0"
+source = "git+https://github.com/skewballfox/bunsen?rev=a798234981808117912a6cbdd89bf26989203368#a798234981808117912a6cbdd89bf26989203368"
+dependencies = [
+ "document-features",
+]
+
+[[package]]
 name = "burn"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-core",
  "burn-linalg",
@@ -283,7 +293,7 @@ dependencies = [
 [[package]]
 name = "burn-backend"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-std",
  "derive-new",
@@ -299,7 +309,7 @@ dependencies = [
 [[package]]
 name = "burn-backend-extension"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -309,7 +319,7 @@ dependencies = [
 [[package]]
 name = "burn-core"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-backend",
  "burn-backend-extension",
@@ -333,7 +343,7 @@ dependencies = [
 [[package]]
 name = "burn-derive"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-einsum",
  "derive-new",
@@ -346,7 +356,7 @@ dependencies = [
 [[package]]
 name = "burn-dispatch"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-backend",
  "burn-backend-extension",
@@ -358,12 +368,12 @@ dependencies = [
 [[package]]
 name = "burn-einsum"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 
 [[package]]
 name = "burn-flex"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-backend",
  "burn-ir",
@@ -382,7 +392,7 @@ dependencies = [
 [[package]]
 name = "burn-instrument"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-instrument-macros",
  "burn-tensor",
@@ -391,7 +401,7 @@ dependencies = [
 [[package]]
 name = "burn-instrument-macros"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -401,7 +411,7 @@ dependencies = [
 [[package]]
 name = "burn-ir"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-backend",
  "burn-derive",
@@ -414,7 +424,7 @@ dependencies = [
 [[package]]
 name = "burn-linalg"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-core",
  "burn-std",
@@ -425,7 +435,7 @@ dependencies = [
 [[package]]
 name = "burn-nn"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-core",
  "burn-linalg",
@@ -435,7 +445,7 @@ dependencies = [
 [[package]]
 name = "burn-pack"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-std",
  "byteorder",
@@ -446,7 +456,7 @@ dependencies = [
 [[package]]
 name = "burn-signal"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-core",
  "burn-flex",
@@ -457,7 +467,7 @@ dependencies = [
 [[package]]
 name = "burn-std"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -482,7 +492,7 @@ dependencies = [
 [[package]]
 name = "burn-tensor"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "burn-backend",
  "burn-derive",
@@ -497,7 +507,7 @@ dependencies = [
 [[package]]
 name = "burn-vision"
 version = "0.23.0-pre.3"
-source = "git+https://github.com/skewballfox/burn?rev=6bc2878a737e1fdda2bf75f1979497543dc0370a#6bc2878a737e1fdda2bf75f1979497543dc0370a"
+source = "git+https://github.com/skewballfox/burn?rev=db491700e13561e4768a2b403de732837cdd5901#db491700e13561e4768a2b403de732837cdd5901"
 dependencies = [
  "aligned-vec",
  "bon",
@@ -744,60 +754,58 @@ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
 [[package]]
 name = "cubecl-common"
 version = "0.12.0-pre.3"
-source = "git+https://github.com/skewballfox/cubecl?rev=4917b57d60c4085e70106dd6191822f0cdda8ac3#4917b57d60c4085e70106dd6191822f0cdda8ac3"
+source = "git+https://github.com/skewballfox/cubecl?rev=7492e06fa10e6eebafe4af6f69a1bd4a14284654#7492e06fa10e6eebafe4af6f69a1bd4a14284654"
 dependencies = [
+ "async-channel",
  "bytemuck",
+ "bytes",
+ "cfg-if",
  "cfg_aliases",
- "cubecl-environment",
  "derive-new",
  "derive_more",
+ "embassy-futures",
+ "embassy-time",
  "float8",
+ "foldhash",
  "half",
  "hashbrown",
  "libc",
  "log",
  "num-traits",
- "portable-atomic",
- "portable-atomic-util",
- "serde",
- "spin",
- "tynm",
-]
-
-[[package]]
-name = "cubecl-environment"
-version = "0.12.0-pre.3"
-source = "git+https://github.com/skewballfox/cubecl?rev=4917b57d60c4085e70106dd6191822f0cdda8ac3#4917b57d60c4085e70106dd6191822f0cdda8ac3"
-dependencies = [
- "async-channel",
- "buildid",
- "bytemuck",
- "bytes",
- "cfg-if",
- "cfg_aliases",
- "ciborium",
- "embassy-futures",
- "embassy-time",
- "foldhash",
- "hashbrown",
- "log",
  "oneshot",
  "portable-atomic",
  "portable-atomic-util",
  "rand 0.10.4",
  "serde",
  "serde_bytes",
- "serde_json",
  "spin",
+ "tynm",
  "wasm-bindgen-futures",
  "web-time",
+]
+
+[[package]]
+name = "cubecl-environment"
+version = "0.12.0-pre.3"
+source = "git+https://github.com/skewballfox/cubecl?rev=7492e06fa10e6eebafe4af6f69a1bd4a14284654#7492e06fa10e6eebafe4af6f69a1bd4a14284654"
+dependencies = [
+ "buildid",
+ "cfg-if",
+ "cfg_aliases",
+ "ciborium",
+ "cubecl-common",
+ "hashbrown",
+ "log",
+ "serde",
+ "serde_json",
+ "wasm-bindgen-futures",
  "xxhash-rust",
 ]
 
 [[package]]
 name = "cubecl-zspace"
 version = "0.12.0-pre.3"
-source = "git+https://github.com/skewballfox/cubecl?rev=4917b57d60c4085e70106dd6191822f0cdda8ac3#4917b57d60c4085e70106dd6191822f0cdda8ac3"
+source = "git+https://github.com/skewballfox/cubecl?rev=7492e06fa10e6eebafe4af6f69a1bd4a14284654#7492e06fa10e6eebafe4af6f69a1bd4a14284654"
 dependencies = [
  "serde",
  "smallvec",

@@ -21,8 +21,8 @@ entries with `path`s.
 |---|---|---|
 | weights | 1.24 MB | flash, read in place |
 | code and other constants, with a 64 KB clip | see `size` | flash |
-| tensor arena, with microgemm's scratch | 40 KB (24.4 KB peak on the host) | DTCM |
-| metadata heap | 32 KB (19.7 KB peak on the host) | DTCM |
+| tensor arena | 40 KB (12.1 KB peak on the host) | DTCM |
+| metadata heap | 32 KB (16.8 KB peak on the host) | DTCM |
 | stack | about 54 KB | DTCM, what is left |
 
 Matmul is burn-flex's `microgemm` feature: gemm without `std` takes 512 KB at once.
