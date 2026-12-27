@@ -1,7 +1,7 @@
 //! Silero VAD on a Cortex-M7, over a clip in flash. Reports over RTT.
 //!
 //! No `std` and no system heap. Weights are read in place from flash; tensors live in a static
-//! arena, with microgemm's scratch, and burn's metadata in another.
+//! arena, and burn's metadata in another.
 #![no_std]
 #![no_main]
 
@@ -13,9 +13,9 @@ use embedded_alloc::LlffHeap as Heap;
 use rtt_target::{rprintln, rtt_init_print};
 use vad::{CHUNK, Vad};
 
-/// Measured on the host: a 24.4 KB peak, 10 KB of it microgemm's scratch.
+/// Measured on the host: a 12.1 KB peak.
 const TENSORS_SIZE: usize = 40 * 1024;
-/// Measured on the host: 18 KB of metadata.
+/// Measured on the host: a 16.8 KB peak of metadata.
 const HEAP_SIZE: usize = 32 * 1024;
 
 static mut TENSORS_MEM: [MaybeUninit<u8>; TENSORS_SIZE] = [MaybeUninit::uninit(); TENSORS_SIZE];
